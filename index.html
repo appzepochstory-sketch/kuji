@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="ja">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Kuji - くじ引きアプリ</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@300;400;500;700&family=Inter:wght@300;400;500;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="icon" type="image/svg+xml" href="/vite.svg" />
+  </head>
+  <body>
+    <canvas id="confetti-canvas"></canvas>
+
+    <div class="bg-orbs">
+      <div class="orb orb-1"></div>
+      <div class="orb orb-2"></div>
+      <div class="orb orb-3"></div>
+    </div>
+
+    <div id="app">
+      <header class="header">
+        <h1 class="logo">Kuji</h1>
+        <p class="subtitle">くじ引きアプリ</p>
+      </header>
+
+      <main class="main">
+        <!-- Input Section -->
+        <section class="glass-card input-section">
+          <h2 class="section-title">くじの項目を追加</h2>
+          <div class="input-group">
+            <input
+              type="text"
+              id="item-input"
+              class="text-input"
+              placeholder="項目を入力..."
+              autocomplete="off"
+            />
+            <button id="add-btn" class="btn btn-add">追加</button>
+          </div>
+          <div class="presets">
+            <span class="preset-label">プリセット:</span>
+            <button class="btn btn-preset" data-preset="numbers">1〜10の数字</button>
+            <button class="btn btn-preset" data-preset="yesno">はい / いいえ</button>
+            <button class="btn btn-preset" data-preset="weekdays">曜日</button>
+          </div>
+        </section>
+
+        <!-- Items List -->
+        <section class="glass-card items-section">
+          <div class="section-header">
+            <h2 class="section-title">項目一覧</h2>
+            <span id="item-count" class="badge">0</span>
+          </div>
+          <div id="items-list" class="items-list">
+            <p class="empty-message">項目を追加してください</p>
+          </div>
+          <button id="clear-all-btn" class="btn btn-ghost btn-clear-all" style="display:none;">
+            すべてクリア
+          </button>
+        </section>
+
+        <!-- Draw Section -->
+        <section class="glass-card draw-section">
+          <div id="draw-display" class="draw-display">
+            <span class="draw-placeholder">?</span>
+          </div>
+          <button id="draw-btn" class="btn btn-draw" disabled>
+            <span class="draw-btn-text">くじを引く</span>
+          </button>
+          <div class="draw-options">
+            <label class="checkbox-label">
+              <input type="checkbox" id="remove-drawn" />
+              <span class="checkbox-custom"></span>
+              引いた項目を除外する
+            </label>
+          </div>
+        </section>
+
+        <!-- History Section -->
+        <section class="glass-card history-section">
+          <div class="section-header">
+            <h2 class="section-title">履歴</h2>
+            <button id="clear-history-btn" class="btn btn-ghost btn-sm" style="display:none;">
+              クリア
+            </button>
+          </div>
+          <div id="history-list" class="history-list">
+            <p class="empty-message">まだくじを引いていません</p>
+          </div>
+        </section>
+      </main>
+
+      <footer class="footer">
+        <p>&copy; 2026 Kuji App</p>
+      </footer>
+    </div>
+
+    <script type="module" src="/src/main.js"></script>
+  </body>
+</html>
